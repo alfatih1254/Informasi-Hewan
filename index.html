@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Dunia Hewan - Ensiklopedia Lengkap</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  
+  body {
+    background: linear-gradient(135deg, #1a472a 0%, #2d5016 50%, #1a472a 100%);
+    min-height: 100vh;
+    color: white;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  h1 {
+    font-size: 3em;
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+    font-weight: 900;
+  }
+
+  .subtitle {
+    color: #90ee90;
+    font-size: 1.2em;
+    margin-bottom: 20px;
+  }
+
+  .group-photo {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    text-align: center;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+  }
+
+  .group-photo h2 {
+    color: #ffd700;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+  }
+
+  .animals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+
+  .animal-card {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+    backdrop-filter: blur(5px);
+  }
+
+  .animal-card:hover {
+    transform: translateY(-5px) scale(1.05);
+    border-color: #ffd700;
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  .animal-emoji {
+    font-size: 3.5em;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .animal-name {
+    font-size: 1em;
+    font-weight: 700;
+    color: white;
+  }
+
+  .animal-category {
+    font-size: 0.75em;
+    color: #90ee90;
+    margin-top: 5px;
+  }
+
+  /* Modal */
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+  }
+
+  .modal.show {
+    display: flex;
+    animation: fadeIn 0.3s;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .modal-content {
+    background: linear-gradient(135deg, #2d5016, #1a472a);
+    border: 2px solid rgba(255, 215, 0, 0.4);
+    border-radius: 20px;
+    max-width: 800px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    position: relative;
+    animation: slideUp 0.4s;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(255, 0, 0, 0.3);
+    border: 1px solid rgba(255, 0, 0, 0.5);
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+  }
+
+  .modal-close:hover {
+    background: rgba(255, 0, 0, 0.6);
+    transform: rotate(90deg);
+  }
+
+  .modal-header {
+    text-align: center;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+  }
+
+  .modal-emoji {
+    font-size: 6em;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .modal-title {
+    font-size: 2.5em;
+    color: #ffd700;
+    font-weight: 900;
+    margin-bottom: 5px;
+  }
+
+  .modal-latin {
+    color: #90ee90;
+    font-style: italic;
+    font-size: 1.1em;
+  }
+
+  .info-section {
+    margin-bottom: 20px;
+  }
+
+  .info-section h3 {
+    color: #ffd700;
+    font-size: 1.3em;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+
+  .info-card {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    border-radius: 12px;
+    border-left: 4px solid #ffd700;
+  }
+
+  .info-label {
+    color: #90ee90;
+    font-size: 0.85em;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .info-value {
+    color: white;
+    font-size: 1.1em;
+    font-weight: 700;
+  }
+
+  .info-text {
+    color: #e0e0e0;
+    line-height: 1.7;
+    font-size: 1em;
+  }
+
+  .facts-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .facts-list li {
+    padding: 10px 0 10px 30px;
+    position: relative;
+    color: #e0e0e0;
+    line-height: 1.6;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .facts-list li::before {
+    content: '🌟';
+    position: absolute;
+    left: 0;
+  }
+
+  .habitat-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .habitat-tag {
+    background: rgba(255, 215, 0, 0.2);
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.85em;
+    color: #ffd700;
+  }
+
+  .filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 30px;
+  }
+
+  .filter-btn {
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: all 0.3s;
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    background: rgba(255, 215, 0, 0.3);
+    border-color: #ffd700;
+  }
+
+  @media (max-width: 768px) {
+    h1 { font-size: 2em; }
+    .animals-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+    .modal-emoji { font-size: 4em; }
+    .modal-title { font-size: 1.8em; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🦁 Dunia Hewan</h1>
+    <p class="subtitle">Ensiklopedia Lengkap Semua Hewan di Bumi</p>
+  </header>
+
+  <div class="group-photo">
+    <h2>📸 Foto Bersama Semua Hewan</h2>
+    <p style="color: #90ee90; margin-bottom: 20px;">Klik hewan untuk melihat informasi lengkap!</p>
+    
+    <div class="filter-buttons">
+      <button class="filter-btn active" onclick="filterAnimals('all')">🌍 Semua</button>
+      <button class="filter-btn" onclick="filterAnimals('mammal')">🦁 Mamalia</button>
+      <button class="filter-btn" onclick="filterAnimals('bird')">🦅 Burung</button>
+      <button class="filter-btn" onclick="filterAnimals('reptile')">🦎 Reptil</button>
+      <button class="filter-btn" onclick="filterAnimals('fish')">🐟 Ikan</button>
+      <button class="filter-btn" onclick="filterAnimals('insect')">🦋 Serangga</button>
+      <button class="filter-btn" onclick="filterAnimals('other')">🦑 Lainnya</button>
+    </div>
+
+    <div class="animals-grid" id="animalsGrid"></div>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-content" id="modalContent"></div>
+</div>
+
+<script>
+const ANIMALS = [
+  {
+    emoji: '🦁',
+    name: 'Singa',
+    latin: 'Panthera leo',
+    category: 'mammal',
+    lifespan: '10-14 tahun (liar), 20-25 tahun (penangkaran)',
+    height: '1.2 meter (tinggi bahu)',
+    weight: '150-250 kg (jantan), 120-180 kg (betina)',
+    diet: 'Karnivora - zebra, wildebeest, kerbau, antelop',
+    habitat: ['Savana', 'Padang rumput', 'Afrika', 'India'],
+    description: 'Singa adalah kucing besar yang dikenal sebagai "Raja Hutan". Mereka hidup dalam kelompok yang disebut pride dan merupakan satu-satunya kucing yang hidup secara sosial.',
+    facts: [
+      'Singa jantan tidur hingga 20 jam sehari',
+      'Auman singa bisa terdengar hingga 8 km',
+      'Singa betina yang berburu, bukan jantan',
+      'Anak singa disebut "cub"',
+      'Singa bisa berlari hingga 80 km/jam'
+    ]
+  },
+  {
+    emoji: '🐘',
+    name: 'Gajah',
+    latin: 'Elephas maximus / Loxodonta',
+    category: 'mammal',
+    lifespan: '60-70 tahun',
+    height: '2.5-4 meter',
+    weight: '3,000-6,000 kg',
+    diet: 'Herbivora - rumput, daun, buah, kulit kayu',
+    habitat: ['Savana', 'Hutan', 'Afrika', 'Asia'],
+    description: 'Gajah adalah mamalia darat terbesar di dunia. Mereka memiliki ingatan yang sangat baik dan dikenal sangat cerdas serta emosional.',
+    facts: [
+      'Gajah bisa mengingat rute air hingga 30 tahun',
+      'Belalai gajah memiliki 40,000+ otot',
+      'Gajah menangis saat sedih',
+      'Mereka bisa "mendengar" lewat kaki',
+      'Gajah tidur hanya 2 jam sehari'
+    ]
+  },
+  {
+    emoji: '🦒',
+    name: 'Jerapah',
+    latin: 'Giraffa camelopardalis',
+    category: 'mammal',
+    lifespan: '20-25 tahun',
+    height: '4.5-5.5 meter',
+    weight: '800-1,200 kg',
+    diet: 'Herbivora - daun akasia, buah, bunga',
+    habitat: ['Savana', 'Padang rumput', 'Afrika'],
+    description: 'Jerapah adalah hewan darat tertinggi di dunia. Leher mereka yang panjang membantu mencapai daun di pohon tinggi.',
+    facts: [
+      'Leher jerapah panjangnya 2 meter',
+      'Lidah jerapah panjangnya 50 cm',
+      'Jerapah tidur hanya 30 menit sehari',
+      'Anak jerapah tingginya 1.8 meter saat lahir',
+      'Jantung jerapah beratnya 11 kg'
+    ]
+  },
+  {
+    emoji: '🐯',
+    name: 'Harimau',
+    latin: 'Panthera tigris',
+    category: 'mammal',
+    lifespan: '10-15 tahun (liar)',
+    height: '0.9-1.1 meter',
+    weight: '100-300 kg',
+    diet: 'Karnivora - rusa, babi hutan, kerbau',
+    habitat: ['Hutan', 'Hutan mangrove', 'Asia'],
+    description: 'Harimau adalah kucing besar terbesar di dunia. Setiap harimau memiliki pola belang yang unik seperti sidik jari manusia.',
+    facts: [
+      'Harimau bisa melompat hingga 6 meter',
+      'Mereka suka berenang',
+      'Harimau Sumatra adalah yang terkecil',
+      'Belang harimau ada di kulit, bukan hanya bulu',
+      'Harimau bisa berlari 60 km/jam'
+    ]
+  },
+  {
+    emoji: '',
+    name: 'Beruang',
+    latin: 'Ursidae',
+    category: 'mammal',
+    lifespan: '20-30 tahun',
+    height: '1.5-2.5 meter',
+    weight: '100-600 kg',
+    diet: 'Omnivora - ikan, buah, madu, serangga',
+    habitat: ['Hutan', 'Arktik', 'Pegunungan', 'Amerika', 'Asia', 'Eropa'],
+    description: 'Beruang adalah mamalia besar yang ditemukan di berbagai belahan dunia. Mereka dikenal suka madu dan bisa berdiri dengan dua kaki.',
+    facts: [
+      'Beruang kutub bisa mencium bau dari 30 km',
+      'Beruang tidur selama hibernasi 100 hari',
+      'Beruang coklat bisa berlari 56 km/jam',
+      'Beruang panda makan 12 jam sehari',
+      'Anak beruang lahir buta'
+    ]
+  },
+  {
+    emoji: '🐼',
+    name: 'Panda',
+    latin: 'Ailuropoda melanoleuca',
+    category: 'mammal',
+    lifespan: '20 tahun (liar), 30 tahun (penangkaran)',
+    height: '0.6-0.9 meter',
+    weight: '75-135 kg',
+    diet: 'Herbivora - 99% bambu',
+    habitat: ['Hutan bambu', 'Pegunungan', 'Tiongkok'],
+    description: 'Panda raksasa adalah simbol konservasi dunia. Mereka menghabiskan hampir seluruh waktu untuk makan bambu.',
+    facts: [
+      'Panda makan 12-38 kg bambu per hari',
+      'Mereka punya "jempol palsu" untuk memegang bambu',
+      'Bayi panda beratnya hanya 100 gram',
+      'Panda bisa berenang dan memanjat pohon',
+      'Mereka adalah simbol WWF'
+    ]
+  },
+  {
+    emoji: '',
+    name: 'Koala',
+    latin: 'Phascolarctos cinereus',
+    category: 'mammal',
+    lifespan: '13-18 tahun',
+    height: '0.6-0.85 meter',
+    weight: '4-15 kg',
+    diet: 'Herbivora - daun eucalyptus',
+    habitat: ['Hutan eucalyptus', 'Australia'],
+    description: 'Koala adalah marsupial yang hidup di pohon. Mereka tidur hingga 22 jam sehari karena makanan mereka rendah energi.',
+    facts: [
+      'Koala tidur 18-22 jam sehari',
+      'Sidik jari koala mirip manusia',
+      'Bayi koala disebut "joey"',
+      'Koala makan 500 gram daun per hari',
+      'Mereka jarang minum air'
+    ]
+  },
+  {
+    emoji: '',
+    name: 'Kanguru',
+    latin: 'Macropus',
+    category: 'mammal',
+    lifespan: '6-20 tahun',
+    height: '1-2 meter',
+    weight: '18-90 kg',
+    diet: 'Herbivora - rumput, daun, semak',
+    habitat: ['Padang rumput', 'Australia', 'Papua'],
+    description: 'Kanguru adalah marsupial ikonik Australia. Mereka bergerak dengan melompat dan memiliki kantung untuk membawa bayi.',
+    facts: [
+      'Kanguru bisa melompat 9 meter',
+      'Mereka tidak bisa berjalan mundur',
+      'Bayi kanguru seukuran jelly bean saat lahir',
+      'Kanguru bisa berlari 70 km/jam',
+      'Kaki belakang lebih kuat dari tangan'
+    ]
+  },
+  {
+    emoji: '🐵',
+    name: 'Monyet',
+    latin: 'Simiiformes',
+    category: 'mammal',
+    lifespan: '10-50 tahun (tergantung spesies)',
+    height: '0.3-1 meter',
+    weight: '0.5-40 kg',
+    diet: 'Omnivora - buah, serangga, daun, telur',
+    habitat: ['Hutan tropis', 'Amerika', 'Afrika', 'Asia'],
+    description: 'Monyet adalah primata cerdas yang dikenal suka bermain dan memiliki kemampuan sosial tinggi. Mereka bisa menggunakan alat.',
+    facts: [
+      'Monyet bisa belajar bahasa isyarat',
+      'Mereka punya sidik jari seperti manusia',
+      'Monyet capuchin bisa menggunakan batu sebagai alat',
+      'Beberapa monyet bisa berenang',
+      'Monyet tidur dengan memeluk pohon'
+    ]
+  },
+  {
+    emoji: '🦍',
+    name: 'Gorila',
+    latin: 'Gorilla',
+    category: 'mammal',
+    lifespan: '35-40 tahun',
+    height: '1.5-1.8 meter',
+    weight: '100-200 kg',
+    diet: 'Herbivora - daun, batang, buah',
+    habitat: ['Hutan tropis', 'Afrika'],
+    description: 'Gorila adalah primata terbesar di dunia. Mereka sangat cerdas dan berbagi 98% DNA dengan manusia.',
+    facts: [
+      'Gorila berbagi 98% DNA dengan manusia',
+      'Mereka bisa belajar bahasa isyarat',
+      'Gorila jantan disebut "silverback"',
+      'Mereka membuat sarang untuk tidur',
+      'Gorila bisa menggunakan alat sederhana'
+    ]
+  },
+  {
+    emoji: '',
+    name: 'Serigala',
+    latin: 'Canis lupus',
+    category: 'mammal',
+    lifespan: '6-8 tahun (liar), 15 tahun (penangkaran)',
+    height: '0.6-0.95 meter',
+    weight: '30-80 kg',
+    diet: 'Karnivora - rusa, elk, kambing, kelinci',
+    habitat: ['Hutan', 'Tundra', 'Padang rumput', 'Amerika', 'Asia', 'Eropa'],
+    description: 'Serigala adalah anjing liar yang hidup dalam pack. Mereka dikenal dengan auman dan kerja sama tim saat berburu.',
+    facts: [
+      'Serigala bisa berlari 65 km/jam',
+      'Auman mereka terdengar 16 km',
+      'Mereka hidup dalam pack hierarkis',
+      'Serigala bisa melompat 5 meter',
+      'Mereka monogami (satu pasangan seumur hidup)'
+    ]
+  },
+  {
+    emoji: '',
+    name: 'Rubah',
+    latin: 'Vulpes',
+    category: 'mammal',
+    lifespan: '2-5 tahun (liar), 10-14 tahun (penangkaran)',
+    height: '0.3-0.4 meter',
+    weight: '3-14 kg',
+    diet: 'Omnivora - tikus, kelinci, buah, serangga',
+    habitat: ['Hutan', 'Padang rumput', 'Gurun', 'Arktik'],
+    description: 'Rubah adalah canid kecil yang cerdas dan adaptif. Mereka dikenal licik dan bisa hidup di berbagai lingkungan.',
+    facts: [
+      'Rubah bisa mendengar suara di bawah tanah',
+      'Mereka menggunakan ekor untuk keseimbangan',
+      'Rubah arktik bisa tahan -70°C',
+      'Mereka menandai wilayah dengan urine',
+      'Rubah bisa melompat 2 meter'
+    ]
+  },
+  {
+    emoji: '🐬',
+    name: 'Lumba-lumba',
+    latin: 'Delphinidae',
+    category: 'mammal',
+    lifespan: '20-50 tahun',
+    height: '1.5-4 meter',
+    weight: '150-650 kg',
+    diet: 'Karnivora - ikan, cumi-cumi',
+    habitat: ['Lautan', 'Sungai', 'Seluruh dunia'],
+    description: 'Lumba-lumba adalah mamalia laut yang sangat cerdas. Mereka menggunakan echolocation untuk navigasi dan berburu.',
+    facts: [
+      'Lumba-lumba tidur dengan satu mata terbuka',
+      'Mereka punya nama untuk setiap individu',
+      'Lumba-lumba bisa berlari 37 km/jam di air',
+      'Mereka hidup dalam pod yang kompleks',
+      'Lumba-lumba botol bisa menggunakan alat'
+    ]
+  },
+  {
+    emoji: '🐋',
+    name: 'Paus',
+    latin: 'Cetacea',
+    category: 'mammal',
+    lifespan: '40-100 tahun',
+    height: '3-30 meter',
+    weight: '200-150,000 kg',
+    diet: 'Karnivora - krill, ikan kecil (paus balin)',
+    habitat: ['Lautan', 'Seluruh dunia'],
+    description: 'Paus adalah mamalia terbesar di dunia. Paus biru adalah hewan terbesar yang pernah hidup di Bumi.',
+    facts: [
+      'Paus biru adalah hewan terbesar sepanjang sejarah',
+      'Jantung paus biru seukuran mobil kecil',
+      'Paus bisa menyelam 2 jam',
+      'Mereka bernyanyi untuk komunikasi',
+      'Paus lahir dengan berat 2-3 ton'
+    ]
+  },
+  {
+    emoji: '🦈',
+    name: 'Hiu',
+    latin: 'Selachimorpha',
+    category: 'fish',
+    lifespan: '20-100 tahun',
+    height: '0.5-12 meter',
+    weight: '20-2,000 kg',
+    diet: 'Karnivora - ikan, anjing laut, penyu',
+    habitat: ['Lautan', 'Seluruh dunia'],
+    description: 'Hiu adalah predator puncak lautan yang telah ada selama 400 juta tahun. Mereka memiliki indra yang sangat tajam.',
+    facts: [
+      'Hiu ada sebelum dinosaurus',
+      'Mereka bisa mencium darah dari 5 km',
+      'Hiu ganti gigi setiap 2 minggu',
+      'Beberapa hiu harus berenang terus untuk bernapas',
+      'Hiu putih besar bisa melompat 3 meter'
+    ]
+  },
+  {
+    emoji: '🐟',
+    name: 'Ikan',
+    latin: 'Pisces',
+    category: 'fish',
+    lifespan: '1-100 tahun (tergantung spesies)',
+    height: '0.01-12 meter',
+    weight: '0.001-2,000 kg',
+    diet: 'Bervariasi - plankton, ikan lain, tanaman',
+    habitat: ['Laut', 'Sungai', 'Danau', 'Seluruh dunia'],
+    description: 'Ikan adalah vertebrata air yang bernapas dengan insang. Ada lebih dari 34,000 spesies ikan di dunia.',
+    facts: [
+      'Ikan mas bisa mengingat 3 bulan',
+      'Ikan bisa tidur dengan mata terbuka',
+      'Ikan paru-paru bisa bernapas di darat',
+      'Ikan Archer bisa menembak air untuk捕serangga',
+      'Ikan terbesar adalah hiu paus'
+    ]
+  },
+  {
+    emoji: '🦅',
+    name: 'Elang',
+    latin: 'Accipitridae',
+    category: 'bird',
+    lifespan: '15-30 tahun',
+    height: '0.6-1 meter',
+    weight: '3-7 kg',
+    diet: 'Karnivora - ikan, kelinci, ular, tikus',
+    habitat: ['Pegunungan', 'Hutan', 'Pantai', 'Seluruh dunia'],
+    description: 'Elang adalah burung predator dengan penglihatan tajam. Mereka bisa melihat mangsa dari jarak beberapa kilometer.',
+    facts: [
+      'Elang bisa melihat 8x lebih tajam dari manusia',
+      'Mereka bisa terbang 3,000 meter',
+      'Elang emas bisa berlari 240 km/jam saat menukik',
+      'Elang monogami seumur hidup',
+      'Sayap elang bisa sepanjang 2.3 meter'
+    ]
+  },
+  {
+    emoji: '🦜',
+    name: 'Burung Beo',
+    latin: 'Psittaciformes',
+    category: 'bird',
+    lifespan: '20-80 tahun',
+    height: '0.2-1 meter',
+    weight: '0.05-1.5 kg',
+    diet: 'Herbivora - buah, biji, kacang',
+    habitat: ['Hutan tropis', 'Amerika', 'Afrika', 'Asia', 'Australia'],
+    description: 'Burung beo adalah burung cerdas yang bisa meniru suara manusia. Mereka hidup dalam kawanan dan sangat sosial.',
+    facts: [
+      'Beo bisa belajar 100+ kata',
+      'Mereka bisa hidup 80 tahun',
+      'Beo abu-abu Afrika secerdas anak 5 tahun',
+      'Mereka menggunakan kaki untuk memegang makanan',
+      'Beo bisa memecahkan teka-teki kompleks'
+    ]
+  },
+  {
+    emoji: '',
+    name: 'Burung Hantu',
+    latin: 'Strigiformes',
+    category: 'bird',
+    lifespan: '5-25 tahun',
+    height: '0.15-0.7 meter',
+    weight: '0.05-4 kg',
+    diet: 'Karnivora - tikus, serangga, ikan kecil',
+    habitat: ['Hutan', 'Padang rumput', 'Gurun', 'Seluruh dunia'],
+    description: 'Burung hantu adalah burung nokturnal dengan penglihatan dan pendengaran luar biasa. Mereka bisa memutar kepala 270 derajat.',
+    facts: [
+      'Burung hantu bisa memutar kepala 270°',
+      'Mereka terbang tanpa suara',
+      'Mata burung hantu tidak bisa bergerak',
+      'Mereka bisa mendengar dari jarak 2 km',
+      'Burung hantu salju hidup di Arktik'
+    ]
+  },
+  {
+    emoji: '',
+    name: 'Bebek',
+    latin: 'Anatidae',
+    category: 'bird',
+    lifespan: '5-10 tahun',
+    height: '0.3-0.6 meter',
+    weight: '0.5-4 kg',
+    diet: 'Omnivora - tanaman air, ikan kecil, serangga',
+    habitat: ['Danau', 'Sungai', 'Rawa', 'Seluruh dunia'],
+    description: 'Bebek adalah burung air yang bisa berenang, terbang, dan berjalan di darat. Bulu mereka tahan air.',
+    facts: [
+      'Bebek bisa tidur dengan satu mata terbuka',
+      'Mereka bisa melihat 360°',
+      'Bebek tidak basah karena bulu berminyak',
+      'Anak bebek bisa berenang segera setelah lahir',
+      'Bebek bisa terbang 80 km/jam'
+    ]
+  },
+  {
+    emoji: '',
+    name: 'Flamingo',
+    latin: 'Phoenicopteridae',
+    category: 'bird',
+    lifespan: '20-50 tahun',
+    height: '0.8-1.5 meter',
+    weight: '2-4 kg',
+    diet: 'Omnivora - alga, udang kecil, plankton',
+    habitat: ['Danau garam', 'Laguna', 'Afrika', 'Amerika', 'Asia'],
+    description: 'Flamingo adalah burung dengan warna pink yang khas. Warna mereka berasal dari makanan yang mengandung karotenoid.',
+    facts: [
+      'Flamingo lahir putih, bukan pink',
+      'Mereka berdiri dengan satu kaki',
+      'Flamingo bisa minum air 70°C',
+      'Mereka makan dengan kepala terbalik',
+      'Flamingo hidup dalam koloni ribuan'
+    ]
+  },
+  {
+    emoji: '🐧',
+    name: 'Penguin',
+    latin: 'Spheniscidae',
+    category: 'bird',
+    lifespan: '15-20 tahun',
+    height: '0.4-1.2 meter',
+    weight: '1-45 kg',
+    diet: 'Karnivora - ikan, cumi-cumi, krill',
+    habitat: ['Antartika', 'Pantai', 'Amerika Selatan', 'Afrika', 'Australia'],
+    description: 'Penguin adalah burung yang tidak bisa terbang tapi ahli berenang. Mereka hidup di belahan bumi selatan.',
+    facts: [
+      'Penguin bisa menahan napas 20 menit',
+      'Mereka bisa berenang 36 km/jam',
+      'Penguin jantan memberi batu sebagai hadiah',
+      'Mereka tidak bisa terbang tapi "terbang" di air',
+      'Penguin kaisar bisa menyelam 500 meter'
+    ]
+  },
+  {
+    emoji: '',
+    name: 'Kadal',
+    latin: 'Lacertilia',
+    category: 'reptile',
+    lifespan: '3-20 tahun',
+    height: '0.05-3 meter',
+    weight: '0.01-100 kg',
+    diet: 'Bervariasi - serangga, tanaman, hewan kecil',
+    habitat: ['Gurun', 'Hutan', 'Pegunungan', 'Seluruh dunia'],
+    description: 'Kadal adalah reptil yang ditemukan di seluruh dunia kecuali Antartika. Beberapa bisa memutuskan ekor untuk melarikan diri.',
+    facts: [
+      'Tokek bisa memutuskan ekor sendiri',
+      'Komodo adalah kadal terbesar (3 meter)',
+      'Basilisk bisa berlari di atas air',
+      'Kadal bisa mengubah warna',
+      'Beberapa kadal bisa terbang (gliding)'
+    ]
+  },
+  {
+    emoji: '🐍',
+    name: 'Ular',
+    latin: 'Serpentes',
+    category: 'reptile',
+    lifespan: '10-30 tahun',
+    height: '0.1-10 meter',
+    weight: '0.05-200 kg',
+    diet: 'Karnivora - tikus, burung, telur, ikan',
+    habitat: ['Hutan', 'Gurun', 'Laut', 'Seluruh dunia'],
+    description: 'Ular adalah reptil tanpa kaki yang bergerak dengan melata. Beberapa ular berbisa, beberapa tidak.',
+    facts: [
+      'Ular mencium dengan lidah',
+      'Ular piton bisa menelan mangsa 3x ukuran kepalanya',
+      'Ular tidak punya kelopak mata',
+      'Ular raja kebal terhadap bisa ular lain',
+      'Ular laut bisa berenang 160 km'
+    ]
+  },
+  {
+    emoji: '🐢',
+    name: 'Penyu',
+    latin: 'Testudines',
+    category: 'reptile',
+    lifespan: '30-150 tahun',
+    height: '0.1-2 meter',
+    weight: '0.1-700 kg',
+    diet: 'Bervariasi - ubur-ubur, rumput laut, ikan',
+    habitat: ['Laut', 'Danau', 'Sungai', 'Seluruh dunia'],
+    description: 'Penyu adalah reptil dengan cangkang yang hidup di air dan darat. Beberapa spesies bisa hidup lebih dari 100 tahun.',
+    facts: [
+      'Penyu bisa hidup 150 tahun',
+      'Mereka kembali ke pantai lahir untuk bertelur',
+      'Penyu belimbing beratnya 700 kg',
+      'Penyu bisa menahan napas 5 jam',
+      'Suhu pasir menentukan jenis kelamin bayi'
+    ]
+  },
+  {
+    emoji: '',
+    name: 'Buaya',
+    latin: 'Crocodylidae',
+    category: 'reptile',
+    lifespan: '30-75 tahun',
+    height: '0.5-6 meter',
+    weight: '50-1,000 kg',
+    diet: 'Karnivora - ikan, mamalia, burung',
+    habitat: ['Sungai', 'Danau', 'Rawa', 'Afrika', 'Asia', 'Amerika', 'Australia'],
+    description: 'Buaya adalah reptil predator yang hidup di air. Mereka telah ada sejak zaman dinosaurus dan hampir tidak berubah.',
+    facts: [
+      'Buaya ada sejak 200 juta tahun lalu',
+      'Mereka bisa menggigit dengan kekuatan 2,000 kg',
+      'Buaya tidak bisa menjulurkan lidah',
+      'Mereka menangis saat makan (buaya buaya)',
+      'Buaya bisa berlari 17 km/jam di darat'
+    ]
+  },
+  {
+    emoji: '🦋',
+    name: 'Kupu-kupu',
+    latin: 'Lepidoptera',
+    category: 'insect',
+    lifespan: '2-4 minggu (dewasa)',
+    height: '0.01-0.3 meter (sayap)',
+    weight: '0.0003-3 gram',
+    diet: 'Herbivora - nektar bunga',
+    habitat: ['Taman', 'Hutan', 'Padang bunga', 'Seluruh dunia'],
+    description: 'Kupu-kupu adalah serangga dengan sayap berwarna-warni. Mereka mengalami metamorfosis dari ulat menjadi kupu-kupu.',
+    facts: [
+      'Kupu-kupu mencicipi dengan kaki',
+      'Mereka bisa melihat sinar UV',
+      'Kupu-kupu Monarch migrasi 4,000 km',
+      'Sayap kupu-kupu sebenarnya transparan',
+      'Mereka tidak bisa terbang jika suhu < 13°C'
+    ]
+  },
+  {
+    emoji: '🐝',
+    name: 'Lebah',
+    latin: 'Anthophila',
+    category: 'insect',
+    lifespan: '6 minggu (pekerja), 5 tahun (ratu)',
+    height: '0.01-0.02 meter',
+    weight: '0.1 gram',
+    diet: 'Herbivora - nektar dan pollen',
+    habitat: ['Taman', 'Hutan', 'Padang bunga', 'Seluruh dunia'],
+    description: 'Lebah adalah serangga penting untuk penyerbukan. Mereka menghasilkan madu dan hidup dalam koloni yang terorganisir.',
+    facts: [
+      'Lebah bisa terbang 25 km/jam',
+      'Mereka menari untuk komunikasi',
+      '1 lebah menghasilkan 1/12 sendok teh madu',
+      'Lebah bisa mengenali wajah manusia',
+      'Tanpa lebah, 1/3 makanan kita hilang'
+    ]
+  },
+  {
+    emoji: '🐜',
+    name: 'Semut',
+    latin: 'Formicidae',
+    category: 'insect',
+    lifespan: '1-30 tahun',
+    height: '0.001-0.03 meter',
+    weight: '0.001-5 gram',
+    diet: 'Omnivora - gula, serangga, biji',
+    habitat: ['Hutan', 'Padang rumput', 'Gurun', 'Seluruh dunia'],
+    description: 'Semut adalah serangga sosial yang hidup dalam koloni besar. Mereka bisa mengangkat benda 50x berat tubuh.',
+    facts: [
+      'Semut bisa mengangkat 50x berat tubuh',
+      'Ada 1 juta semut untuk setiap manusia',
+      'Semut tidak punya paru-paru',
+      'Mereka bisa berenang',
+      'Koloni semut bisa hidup 30 tahun'
+    ]
+  },
+  {
+    emoji: '',
+    name: 'Kumbang',
+    latin: 'Coleoptera',
+    category: 'insect',
+    lifespan: '1-10 tahun',
+    height: '0.001-0.2 meter',
+    weight: '0.001-100 gram',
+    diet: 'Bervariasi - tanaman, serangga lain, kotoran',
+    habitat: ['Hutan', 'Padang rumput', 'Air', 'Seluruh dunia'],
+    description: 'Kumbang adalah ordo serangga terbesar dengan 400,000+ spesies. Mereka memiliki sayap keras yang disebut elytra.',
+    facts: [
+      '1 dari 4 hewan adalah kumbang',
+      'Kumbang Hercules bisa angkat 850x berat tubuh',
+      'Kumbang bombardir menyembur cairan panas',
+      'Kumbang kotoran navigasi dengan bintang',
+      'Kumbang tertua ada sejak 230 juta tahun'
+    ]
+  },
+  {
+    emoji: '🦟',
+    name: 'Nyamuk',
+    latin: 'Culicidae',
+    category: 'insect',
+    lifespan: '2 minggu - 6 bulan',
+    height: '0.003-0.015 meter',
+    weight: '0.002 gram',
+    diet: 'Herbivora (jantan: nektar), Darah (betina)',
+    habitat: ['Rawa', 'Danau', 'Hutan', 'Seluruh dunia'],
+    description: 'Nyamuk adalah serangga kecil yang betinanya menghisap darah. Mereka adalah hewan paling mematikan di dunia karena menyebarkan penyakit.',
+    facts: [
+      'Nyamuk membunuh 1 juta orang/tahun',
+      'Hanya nyamuk betina yang menghisap darah',
+      'Mereka bisa mencium CO2 dari 50 meter',
+      'Nyamuk tidak punya gigi',
+      'Mereka bisa terbang 2.5 km/jam'
+    ]
+  },
+  {
+    emoji: '🪰',
+    name: 'Lalat',
+    latin: 'Diptera',
+    category: 'insect',
+    lifespan: '2 minggu - 2 bulan',
+    height: '0.005-0.02 meter',
+    weight: '0.01 gram',
+    diet: 'Omnivora - makanan busuk, gula, kotoran',
+    habitat: ['Kota', 'Peternakan', 'Hutan', 'Seluruh dunia'],
+    description: 'Lalat adalah serangga dengan dua sayap yang sangat cepat bereaksi. Mereka bisa berjalan di langit-langit.',
+    facts: [
+      'Lalat melihat dalam slow motion',
+      'Mereka bisa terbang 8 km/jam',
+      'Lalat rumah hidup 28 hari',
+      'Mereka mencicipi dengan kaki',
+      'Lalat bisa mengangkat 20x berat tubuh'
+    ]
+  },
+  {
+    emoji: '🕷️',
+    name: 'Laba-laba',
+    latin: 'Araneae',
+    category: 'insect',
+    lifespan: '1-30 tahun',
+    height: '0.001-0.3 meter',
+    weight: '0.001-170 gram',
+    diet: 'Karnivora - serangga, hewan kecil',
+    habitat: ['Hutan', 'Gurun', 'Gua', 'Seluruh dunia'],
+    description: 'Laba-laba adalah arachnida dengan 8 kaki. Mereka membuat jaring untuk menangkap mangsa dan memiliki bisa.',
+    facts: [
+      'Laba-laba tidak punya tulang',
+      'Mereka minum darah mangsa',
+      'Jaring laba-laba lebih kuat dari baja',
+      'Laba-laba bisa melompat 50x panjang tubuh',
+      'Hanya 200 dari 40,000 spesies berbahaya'
+    ]
+  },
+  {
+    emoji: '🦂',
+    name: 'Kalajengking',
+    latin: 'Scorpiones',
+    category: 'insect',
+    lifespan: '3-8 tahun',
+    height: '0.01-0.2 meter',
+    weight: '1-100 gram',
+    diet: 'Karnivora - serangga, laba-laba, hewan kecil',
+    habitat: ['Gurun', 'Hutan', 'Gua', 'Seluruh dunia'],
+    description: 'Kalajengking adalah arachnida dengan ekor berbisa. Mereka bisa berpendar di bawah sinar UV.',
+    facts: [
+      'Kalajengking bisa berpendar di UV',
+      'Mereka bisa menahan napas 6 hari di air',
+      'Kalajengking sudah ada 400 juta tahun',
+      'Bisa mereka digunakan untuk obat',
+      'Mereka bisa survive radiasi 200x manusia'
+    ]
+  },
+  {
+    emoji: '🐌',
+    name: 'Siput',
+    latin: 'Gastropoda',
+    category: 'other',
+    lifespan: '2-15 tahun',
+    height: '0.01-0.3 meter',
+    weight: '1-500 gram',
+    diet: 'Herbivora - daun, buah, jamur',
+    habitat: ['Taman', 'Hutan', 'Sungai', 'Laut', 'Seluruh dunia'],
+    description: 'Siput adalah moluska dengan cangkang spiral. Mereka bergerak sangat lambat dan meninggalkan lendir.',
+    facts: [
+      'Siput bisa tidur 3 tahun',
+      'Mereka punya 14,000 gigi',
+      'Siput bergerak 0.05 km/jam',
+      'Mereka bisa meregenerasi mata',
+      'Siput raksasa Afrika panjangnya 30 cm'
+    ]
+  },
+  {
+    emoji: '🐙',
+    name: 'Gurita',
+    latin: 'Octopoda',
+    category: 'other',
+    lifespan: '1-5 tahun',
+    height: '0.1-9 meter',
+    weight: '0.1-50 kg',
+    diet: 'Karnivora - kepiting, ikan, kerang',
+    habitat: ['Lautan', 'Terumbu karang', 'Seluruh dunia'],
+    description: 'Gurita adalah cephalopoda cerdas dengan 8 lengan. Mereka bisa mengubah warna dan bentuk untuk kamuflase.',
+    facts: [
+      'Gurita punya 3 jantung',
+      'Mereka bisa membuka toples',
+      'Gurita bisa berubah warna dalam 0.3 detik',
+      'Mereka punya 9 otak (1 pusat, 8 di lengan)',
+      'Gurita bisa menyembur tinta'
+    ]
+  },
+  {
+    emoji: '🦑',
+    name: 'Cumi-cumi',
+    latin: 'Teuthida',
+    category: 'other',
+    lifespan: '1-5 tahun',
+    height: '0.1-13 meter',
+    weight: '0.1-500 kg',
+    diet: 'Karnivora - ikan, udang, cumi lain',
+    habitat: ['Lautan', 'Seluruh dunia'],
+    description: 'Cumi-cumi adalah cephalopoda dengan 10 lengan. Cumi-cumi raksasa adalah salah satu hewan terbesar di laut dalam.',
+    facts: [
+      'Cumi-cumi raksasa mata seukuran piring',
+      'Mereka bisa berubah warna',
+      'Cumi-cumi bisa berenang 40 km/jam',
+      'Mereka punya darah biru',
+      'Cumi-cumi Humboldt bisa "berbicara" dengan warna'
+    ]
+  },
+  {
+    emoji: '🦀',
+    name: 'Kepiting',
+    latin: 'Brachyura',
+    category: 'other',
+    lifespan: '3-100 tahun',
+    height: '0.01-4 meter',
+    weight: '1 gram - 20 kg',
+    diet: 'Omnivora - ikan, tanaman, detritus',
+    habitat: ['Laut', 'Sungai', 'Pantai', 'Seluruh dunia'],
+    description: 'Kepiting adalah krustasea dengan 10 kaki dan cangkang keras. Mereka berjalan menyamping.',
+    facts: [
+      'Kepiting berjalan menyamping',
+      'Kepiting kelapa bisa panjat pohon',
+      'Kepiting raksasa Jepang span 4 meter',
+      'Mereka bisa regenerasi kaki',
+      'Kepiting fiddler punya satu capit besar'
+    ]
+  },
+  {
+    emoji: '🐸',
+    name: 'Katak',
+    latin: 'Anura',
+    category: 'other',
+    lifespan: '2-15 tahun',
+    height: '0.01-0.3 meter',
+    weight: '0.1 gram - 3 kg',
+    diet: 'Karnivora - serangga, laba-laba, hewan kecil',
+    habitat: ['Hutan', 'Rawa', 'Danau', 'Seluruh dunia'],
+    description: 'Katak adalah amfibi yang bisa hidup di air dan darat. Beberapa katak berbisa sangat beracun.',
+    facts: [
+      'Katak minum lewat kulit',
+      'Katak panah beracun bisa bunuh 10 manusia',
+      'Mereka bisa melompat 20x panjang tubuh',
+      'Katak kayu bisa beku dan hidup lagi',
+      'Katak terbesar adalah Goliath (3 kg)'
+    ]
+  },
+  {
+    emoji: '🐁',
+    name: 'Tikus',
+    latin: 'Muridae',
+    category: 'mammal',
+    lifespan: '1-3 tahun',
+    height: '0.1-0.2 meter',
+    weight: '20-300 gram',
+    diet: 'Omnivora - biji, buah, serangga, sampah',
+    habitat: ['Kota', 'Hutan', 'Padang rumput', 'Seluruh dunia'],
+    description: 'Tikus adalah mamalia kecil yang sangat adaptif. Mereka bisa hidup di hampir semua lingkungan dan berkembang biak cepat.',
+    facts: [
+      'Tikus bisa masuk lubang seukuran koin',
+      'Mereka berkembang biak setiap 3 minggu',
+      'Tikus bisa tertawa saat digelitik',
+      'Mereka bisa berenang 3 hari',
+      'Tikus bisa bermimpi'
+    ]
+  },
+  {
+    emoji: '🐇',
+    name: 'Kelinci',
+    latin: 'Leporidae',
+    category: 'mammal',
+    lifespan: '8-12 tahun',
+    height: '0.2-0.5 meter',
+    weight: '1-5 kg',
+    diet: 'Herbivora - rumput, sayuran, daun',
+    habitat: ['Padang rumput', 'Hutan', 'Desert', 'Seluruh dunia'],
+    description: 'Kelinci adalah mamalia kecil dengan telinga panjang. Mereka dikenal cepat berkembang biak dan suka melompat.',
+    facts: [
+      'Kelinci bisa berlari 70 km/jam',
+      'Mereka bisa melompat 3 meter',
+      'Kelinci tidak bisa muntah',
+      'Telinga mereka mengatur suhu tubuh',
+      'Kelinci bisa berputar 360° di udara'
+    ]
+  },
+  {
+    emoji: '🐴',
+    name: 'Kuda',
+    latin: 'Equus caballus',
+    category: 'mammal',
+    lifespan: '25-30 tahun',
+    height: '1.4-1.8 meter',
+    weight: '380-1,000 kg',
+    diet: 'Herbivora - rumput, jerami, biji-bijian',
+    habitat: ['Padang rumput', 'Peternakan', 'Seluruh dunia'],
+    description: 'Kuda adalah mamalia besar yang telah dijinakkan manusia selama 5,000 tahun. Mereka cepat dan kuat.',
+    facts: [
+      'Kuda bisa tidur berdiri',
+      'Mereka bisa berlari 88 km/jam',
+      'Kuda punya 360° penglihatan',
+      'Mereka bisa mengingat 10 tahun',
+      'Kuda tertua hidup 62 tahun'
+    ]
+  },
+  {
+    emoji: '🐄',
+    name: 'Sapi',
+    latin: 'Bos taurus',
+    category: 'mammal',
+    lifespan: '18-22 tahun',
+    height: '1.4-1.5 meter',
+    weight: '400-900 kg',
+    diet: 'Herbivora - rumput, jerami, biji-bijian',
+    habitat: ['Peternakan', 'Padang rumput', 'Seluruh dunia'],
+    description: 'Sapi adalah hewan ternak penting yang memberikan susu dan daging. Mereka hewan sosial yang hidup dalam kawanan.',
+    facts: [
+      'Sapi punya 4 lambung',
+      'Mereka menghabiskan 8 jam makan',
+      'Sapi bisa naik tangga tapi tidak turun',
+      'Mereka punya sahabat',
+      'Sapi menghasilkan 200,000 gelas susu seumur hidup'
+    ]
+  },
+  {
+    emoji: '🐑',
+    name: 'Domba',
+    latin: 'Ovis aries',
+    category: 'mammal',
+    lifespan: '10-12 tahun',
+    height: '0.6-1 meter',
+    weight: '45-100 kg',
+    diet: 'Herbivora - rumput, semak, jerami',
+    habitat: ['Padang rumput', 'Pegunungan', 'Peternakan'],
+    description: 'Domba adalah hewan ternak yang menghasilkan wol. Mereka hewan sosial yang suka berkelompok.',
+    facts: [
+      'Domba bisa mengenali 50 wajah domba',
+      'Mereka tidak suka hujan',
+      'Domba bisa belajar trik',
+      'Wol domba terus tumbuh',
+      'Mereka punya pupil persegi'
+    ]
+  },
+  {
+    emoji: '',
+    name: 'Kambing',
+    latin: 'Capra aegagrus hircus',
+    category: 'mammal',
+    lifespan: '15-18 tahun',
+    height: '0.5-1 meter',
+    weight: '20-150 kg',
+    diet: 'Herbivora - rumput, daun, semak',
+    habitat: ['Pegunungan', 'Peternakan', 'Hutan'],
+    description: 'Kambing adalah hewan yang sangat lincah dan bisa memanjat tempat curam. Mereka salah satu hewan pertama yang dijinakkan.',
+    facts: [
+      'Kambing bisa memanjat pohon',
+      'Mereka punya aksen berbeda',
+      'Kambing gunung bisa lompat 6 meter',
+      'Mereka bisa minum air asin',
+      'Kambing punya pupil persegi'
+    ]
+  },
+  {
+    emoji: '🐖',
+    name: 'Babi',
+    latin: 'Sus scrofa domesticus',
+    category: 'mammal',
+    lifespan: '15-20 tahun',
+    height: '0.5-0.9 meter',
+    weight: '50-350 kg',
+    diet: 'Omnivora - tanaman, serangga, daging',
+    habitat: ['Peternakan', 'Hutan', 'Seluruh dunia'],
+    description: 'Babi adalah hewan cerdas yang lebih pintar dari anjing. Mereka suka berlumpur untuk mengatur suhu tubuh.',
+    facts: [
+      'Babi lebih pintar dari anjing',
+      'Mereka bisa bermimpi',
+      'Babi tidak bisa berkeringat',
+      'Mereka bisa berlari 18 km/jam',
+      'Babi bisa bermain video game'
+    ]
+  },
+  {
+    emoji: '🐕',
+    name: 'Anjing',
+    latin: 'Canis lupus familiaris',
+    category: 'mammal',
+    lifespan: '10-13 tahun',
+    height: '0.2-1 meter',
+    weight: '1-100 kg',
+    diet: 'Omnivora - daging, sayuran, biji-bijian',
+    habitat: ['Rumah', 'Seluruh dunia'],
+    description: 'Anjing adalah hewan peliharaan paling populer. Mereka setia dan bisa dilatih untuk berbagai tugas.',
+    facts: [
+      'Anjing bisa mencium 10,000x lebih baik dari manusia',
+      'Mereka bisa belajar 1,000+ kata',
+      'Anjing bermimpi seperti manusia',
+      'Hidung anjing unik seperti sidik jari',
+      'Anjing bisa mendeteksi penyakit'
+    ]
+  },
+  {
+    emoji: '🐈',
+    name: 'Kucing',
+    latin: 'Felis catus',
+    category: 'mammal',
+    lifespan: '12-18 tahun',
+    height: '0.2-0.3 meter',
+    weight: '2-10 kg',
+    diet: 'Karnivora - daging, ikan',
+    habitat: ['Rumah', 'Jalanan', 'Seluruh dunia'],
+    description: 'Kucing adalah hewan peliharaan populer yang independen. Mereka bisa melompat tinggi dan mendarat dengan kaki.',
+    facts: [
+      'Kucing tidur 70% hidup mereka',
+      'Mereka bisa melompat 6x panjang tubuh',
+      'Kucing tidak bisa merasakan manis',
+      'Mereka punya 32 otot di telinga',
+      'Kucing selalu mendarat dengan kaki'
+    ]
+  },
+  {
+    emoji: '🦇',
+    name: 'Kelelawar',
+    latin: 'Chiroptera',
+    category: 'mammal',
+    lifespan: '5-30 tahun',
+    height: '0.03-1.5 meter',
+    weight: '2 gram - 1.5 kg',
+    diet: 'Bervariasi - buah, serangga, darah, ikan',
+    habitat: ['Gua', 'Hutan', 'Kota', 'Seluruh dunia'],
+    description: 'Kelelawar adalah satu-satunya mamalia yang bisa terbang. Mereka menggunakan echolocation untuk navigasi.',
+    facts: [
+      'Kelelawar satu-satunya mamalia terbang',
+      'Mereka menggunakan sonar',
+      'Kelelawar vampir minum darah',
+      'Mereka bisa makan 1,000 nyamuk/jam',
+      'Kelelawar terbesar span 1.5 meter'
+    ]
+  },
+  {
+    emoji: '🦔',
+    name: 'Landak',
+    latin: 'Erinaceidae',
+    category: 'mammal',
+    lifespan: '3-7 tahun',
+    height: '0.15-0.3 meter',
+    weight: '0.4-2 kg',
+    diet: 'Omnivora - serangga, siput, buah',
+    habitat: ['Hutan', 'Taman', 'Padang rumput', 'Eropa', 'Asia', 'Afrika'],
+    description: 'Landak adalah mamalia kecil dengan duri di punggung. Mereka menggulung diri menjadi bola saat terancam.',
+    facts: [
+      'Landak punya 5,000-7,000 duri',
+      'Mereka bisa berenang',
+      'Landak buta terhadap racun ular',
+      'Mereka hibernasi di musim dingin',
+      'Bayi landak lahir dengan duri lunak'
+    ]
+  },
+  {
+    emoji: '️',
+    name: 'Tupai',
+    latin: 'Sciuridae',
+    category: 'mammal',
+    lifespan: '5-10 tahun',
+    height: '0.15-0.5 meter',
+    weight: '0.1-2 kg',
+    diet: 'Omnivora - kacang, biji, buah, serangga',
+    habitat: ['Hutan', 'Taman', 'Kota', 'Seluruh dunia'],
+    description: 'Tupai adalah mamalia kecil yang suka melompat dan menyimpan kacang. Ekor mereka membantu keseimbangan.',
+    facts: [
+      'Tupai lupa di mana mereka simpan kacang',
+      'Mereka bisa melompat 5 meter',
+      'Tupai terbang bisa "terbang" 50 meter',
+      'Mereka menanam ribuan pohon setiap tahun',
+      'Tupai bisa berlari 32 km/jam'
+    ]
+  }
+];
+
+let currentFilter = 'all';
+
+function renderAnimals() {
+  const grid = document.getElementById('animalsGrid');
+  let filteredAnimals = ANIMALS;
+  
+  if (currentFilter !== 'all') {
+    filteredAnimals = ANIMALS.filter(a => a.category === currentFilter);
+  }
+  
+  grid.innerHTML = filteredAnimals.map((animal, index) => `
+    <div class="animal-card" onclick="showAnimalDetail(${ANIMALS.indexOf(animal)})">
+      <span class="animal-emoji">${animal.emoji}</span>
+      <div class="animal-name">${animal.name}</div>
+      <div class="animal-category">${getCategoryName(animal.category)}</div>
+    </div>
+  `).join('');
+}
+
+function getCategoryName(cat) {
+  const names = {
+    'mammal': 'Mamalia',
+    'bird': 'Burung',
+    'reptile': 'Reptil',
+    'fish': 'Ikan',
+    'insect': 'Serangga',
+    'other': 'Lainnya'
+  };
+  return names[cat] || cat;
+}
+
+function filterAnimals(category) {
+  currentFilter = category;
+  document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+  event.target.classList.add('active');
+  renderAnimals();
+}
+
+function showAnimalDetail(index) {
+  const animal = ANIMALS[index];
+  const modal = document.getElementById('modal');
+  const content = document.getElementById('modalContent');
+  
+  content.innerHTML = `
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    
+    <div class="modal-header">
+      <span class="modal-emoji">${animal.emoji}</span>
+      <h2 class="modal-title">${animal.name}</h2>
+      <p class="modal-latin">${animal.latin}</p>
+    </div>
+    
+    <div class="info-section">
+      <h3>📊 Informasi Dasar</h3>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-label">Rata-rata Umur</div>
+          <div class="info-value">${animal.lifespan}</div>
+        </div>
+        <div class="info-card">
+          <div class="info-label">Tinggi/Besar</div>
+          <div class="info-value">${animal.height}</div>
+        </div>
+        <div class="info-card">
+          <div class="info-label">Berat</div>
+          <div class="info-value">${animal.weight}</div>
+        </div>
+        <div class="info-card">
+          <div class="info-label">Makanan</div>
+          <div class="info-value">${animal.diet}</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="info-section">
+      <h3> Habitat</h3>
+      <div class="habitat-tags">
+        ${animal.habitat.map(h => `<span class="habitat-tag">${h}</span>`).join('')}
+      </div>
+    </div>
+    
+    <div class="info-section">
+      <h3>📖 Deskripsi</h3>
+      <p class="info-text">${animal.description}</p>
+    </div>
+    
+    <div class="info-section">
+      <h3> Fakta Menarik</h3>
+      <ul class="facts-list">
+        ${animal.facts.map(fact => `<li>${fact}</li>`).join('')}
+      </ul>
+    </div>
+  `;
+  
+  modal.classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+}
+
+document.getElementById('modal').addEventListener('click', (e) => {
+  if (e.target === document.getElementById('modal')) {
+    closeModal();
+  }
+});
+
+renderAnimals();
+</script>
+
+</body>
+</html>
+
